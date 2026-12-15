@@ -1,0 +1,172 @@
+docker pull anilkumarbh/abh-json:1.0
+docker images
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps
+http://localhost:4000/posts
+
+
+1.POST
+http://localhost:4000/posts
+{
+  "title": "DevOps Lab Exam",
+  "body": "Testing POST via Docker",
+  "userId": 1
+}
+
+
+pm.test("Status 201", () => pm.response.to.have.status(201));
+
+pm.test("Check Title", () =>
+    pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam")
+);
+
+
+2.GET
+http://localhost:4000/posts
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+
+3.GET(get one post using id)
+http://localhost:4000/posts/2
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+pm.test("Check Title", () =>
+    pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam")
+);
+
+
+
+4.PUT
+http://localhost:4000/posts/2
+
+{
+  "title": "Updated Local Post",
+  "body": "Updated via PUT",
+  "userId": 1
+}
+
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+pm.test("Check Update", () =>
+    pm.expect(pm.response.json().title).to.eql("Updated Local Post")
+);
+
+
+5.DELETE
+http://localhost:4000/posts/2
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+
+6.negetive testing
+http://localhost:4000/posts/2
+
+pm.test("Status 404", () => pm.response.to.have.status(404));
+
+
+
+7.FAIL TEST (put)
+pm.expect(pm.response.json().title).to.eql("Wrong Title")
+
+
+
+
+
+
+
+
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+# Step 1: Download the Nginx image
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+# Step 2: Create an Nginx container
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}
+
+
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+http://localhost:8090
+terraform plan
+terraform apply
+terraform state list
+terraform show
+terraform destroy
+
+
+
+
+
+
+package Test.t;
+
+import java.time.Duration;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.*;
+
+public class IonCudos {
+    public static void main(String[] args) {
+        WebDriver d = new ChromeDriver();
+
+        try {
+            d.manage().window().maximize();
+            d.get("https://vvce.ion-education.in/login");
+
+            WebDriverWait w = new WebDriverWait(d,
+                    Duration.ofSeconds(10));
+
+            w.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.id("username"))).sendKeys("497722640116");
+
+            d.findElement(By.id("password")).sendKeys("07052007");
+
+            d.findElement(By.xpath("//button[@type='submit']"))
+                    .click();
+
+            Thread.sleep(3000);
+
+            String title = d.getTitle();
+
+            System.out.println(title.equals("IONERP")
+                    ? "RESULT : PASS (Actual Title: ION ERP)"
+                    : "FAIL : " + title);
+
+        }
+        catch (Exception e) {
+            System.out.println(e);
+        }
+        finally {
+            d.quit();
+        }
+    }
+}
